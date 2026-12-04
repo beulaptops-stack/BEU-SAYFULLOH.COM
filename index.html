@@ -1,0 +1,1295 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BEU INOVATHION — Учебный центр | г. Узген</title>
+
+  <!-- Подключение шрифтов Inter для кириллицы и латиницы -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Конфигурация Tailwind -->
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              200: '#c7d2fe',
+              400: '#818cf8',
+              500: '#6366f1',
+              600: '#4f46e5',
+              700: '#4338ca',
+              800: '#3730a3',
+              900: '#312e81',
+            },
+            accent: {
+              400: '#2dd4bf',
+              500: '#14b8a6',
+              600: '#0d9488',
+            },
+          },
+          boxShadow: {
+            soft: '0 10px 30px -10px rgba(15, 23, 42, 0.08)',
+            'soft-dark': '0 14px 34px -12px rgba(0, 0, 0, 0.55)',
+            glow: '0 0 0 4px rgba(79, 70, 229, 0.16)',
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- CSS-переменные и плавные переходы между дневным и ночным режимами -->
+  <style>
+    :root {
+      --bg-page: #f8fafc;
+      --bg-surface: #ffffff;
+      --bg-surface-muted: #f1f5f9;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --border-subtle: #e2e8f0;
+      --accent-primary: #4f46e5;
+      --accent-secondary: #0d9488;
+      --hero-gradient: radial-gradient(circle at 85% 15%, rgba(79, 70, 229, 0.12), transparent 48%),
+                       radial-gradient(circle at 12% 85%, rgba(13, 148, 136, 0.11), transparent 45%);
+    }
+
+    html.dark {
+      --bg-page: #090d16;
+      --bg-surface: #111827;
+      --bg-surface-muted: #1e293b;
+      --text-primary: #f8fafc;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --border-subtle: #1f2937;
+      --accent-primary: #6366f1;
+      --accent-secondary: #2dd4bf;
+      --hero-gradient: radial-gradient(circle at 85% 15%, rgba(99, 102, 241, 0.18), transparent 48%),
+                       radial-gradient(circle at 12% 85%, rgba(45, 212, 191, 0.14), transparent 45%);
+    }
+
+    *,
+    *::before,
+    *::after {
+      transition: background-color 0.28s ease, border-color 0.28s ease, color 0.22s ease, box-shadow 0.28s ease;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      overflow-x: hidden;
+    }
+
+    .surface-card {
+      background-color: var(--bg-surface);
+      border-color: var(--border-subtle);
+    }
+
+    .surface-muted {
+      background-color: var(--bg-surface-muted);
+      border-color: var(--border-subtle);
+    }
+
+    .hero-backdrop {
+      background-image: var(--hero-gradient);
+    }
+
+    /* Подсветка формы при выборе курса из карточки */
+    @keyframes pulseHighlight {
+      0% {
+        box-shadow: 0 0 0 0 rgba(79, 70, 229, 0.45);
+      }
+      70% {
+        box-shadow: 0 0 0 12px rgba(79, 70, 229, 0);
+      }
+      100% {
+        box-shadow: 0 0 0 0 rgba(79, 70, 229, 0);
+      }
+    }
+
+    .form-highlight {
+      animation: pulseHighlight 1.1s ease-out;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-brand-600 selection:text-white">
+
+  <!-- Навигационная шапка -->
+  <header class="sticky top-0 z-40 border-b border-[var(--border-subtle)] bg-[var(--bg-page)]/90 backdrop-blur-md">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="flex h-16 sm:h-20 items-center justify-between gap-3">
+        <!-- Логотип бренда -->
+        <a href="#" class="flex items-center gap-3 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500">
+          <div class="flex h-10 w-10 sm:h-11 sm:w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-brand-600 to-accent-600 text-white shadow-md">
+            <!-- SVG-иконка инновационного маяка / знаний -->
+            <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3L2 8l10 5 10-5-10-5z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 10.5v5.5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5.5" />
+            </svg>
+          </div>
+          <div class="leading-tight">
+            <span class="block text-sm sm:text-base font-extrabold tracking-tight text-[var(--text-primary)]">
+              BEU INOVATHION
+            </span>
+            <span data-i18n="brandSubtitle" class="block text-[11px] sm:text-xs font-medium text-[var(--text-muted)]">
+              Учебный центр • г. Узген
+            </span>
+          </div>
+        </a>
+
+        <!-- Навигация по разделам (десктоп) -->
+        <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-[var(--text-secondary)]" aria-label="Основная навигация">
+          <a href="#courses" data-i18n="navCourses" class="hover:text-brand-600 dark:hover:text-brand-400">Курсы</a>
+          <a href="#why-us" data-i18n="navWhyUs" class="hover:text-brand-600 dark:hover:text-brand-400">Преимущества</a>
+          <a href="#enroll" data-i18n="navEnroll" class="hover:text-brand-600 dark:hover:text-brand-400">Записаться</a>
+          <a href="#contacts" data-i18n="navContacts" class="hover:text-brand-600 dark:hover:text-brand-400">Контакты</a>
+        </nav>
+
+        <!-- Переключатели языка (RU / KY / UZ) и темы (День / Ночь) -->
+        <div class="flex items-center gap-2 sm:gap-3">
+          <!-- Переключатель языков -->
+          <div
+            role="group"
+            aria-label="Выбор языка"
+            class="inline-flex items-center rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-1 shadow-xs"
+          >
+            <button
+              type="button"
+              data-lang-btn="ru"
+              onclick="setLanguage('ru')"
+              class="lang-btn rounded-lg px-2.5 py-1.5 text-xs font-bold tracking-wide transition cursor-pointer"
+            >
+              RU
+            </button>
+            <button
+              type="button"
+              data-lang-btn="ky"
+              onclick="setLanguage('ky')"
+              class="lang-btn rounded-lg px-2.5 py-1.5 text-xs font-bold tracking-wide transition cursor-pointer"
+            >
+              KY
+            </button>
+            <button
+              type="button"
+              data-lang-btn="uz"
+              onclick="setLanguage('uz')"
+              class="lang-btn rounded-lg px-2.5 py-1.5 text-xs font-bold tracking-wide transition cursor-pointer"
+            >
+              UZ
+            </button>
+          </div>
+
+          <!-- Переключатель Дневной / Ночной режим -->
+          <button
+            id="themeToggleBtn"
+            type="button"
+            onclick="toggleTheme()"
+            aria-label="Переключить тему"
+            class="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-primary)] hover:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500 cursor-pointer"
+          >
+            <!-- Иконка солнца (видна в ночном режиме) -->
+            <svg id="sunIcon" class="hidden h-5 w-5 text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="4" />
+              <path stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+            </svg>
+            <!-- Иконка луны (видна в дневном режиме) -->
+            <svg id="moonIcon" class="h-5 w-5 text-slate-700" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Компактная мобильная навигация -->
+      <div class="flex md:hidden items-center justify-between gap-2 overflow-x-auto pb-2.5 pt-1 text-xs font-medium text-[var(--text-secondary)]">
+        <a href="#courses" data-i18n="navCourses" class="rounded-lg px-2.5 py-1 surface-muted whitespace-nowrap">Курсы</a>
+        <a href="#why-us" data-i18n="navWhyUs" class="rounded-lg px-2.5 py-1 surface-muted whitespace-nowrap">Преимущества</a>
+        <a href="#enroll" data-i18n="navEnroll" class="rounded-lg px-2.5 py-1 surface-muted whitespace-nowrap">Записаться</a>
+        <a href="#contacts" data-i18n="navContacts" class="rounded-lg px-2.5 py-1 surface-muted whitespace-nowrap">Контакты</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1">
+    <!-- Главный геройский блок (Hero) -->
+    <section class="hero-backdrop relative border-b border-[var(--border-subtle)] py-14 sm:py-20 lg:py-24">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <div class="lg:col-span-7 space-y-6">
+            <div class="inline-flex items-center gap-2 rounded-full border border-brand-500/30 bg-brand-500/10 px-4 py-1.5 text-xs sm:text-sm font-semibold text-brand-700 dark:text-brand-300">
+              <span class="h-2 w-2 rounded-full bg-accent-500 animate-pulse"></span>
+              <span data-i18n="heroBadge">Современное образование в г. Узген</span>
+            </div>
+
+            <h1 data-i18n="heroTitle" class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-[var(--text-primary)] leading-[1.12]">
+              Развивай навыки будущего вместе с BEU INOVATHION
+            </h1>
+
+            <p data-i18n="heroSubtitle" class="max-w-2xl text-base sm:text-lg text-[var(--text-secondary)] leading-relaxed">
+              Практические курсы по английскому языку, IT и ментальной арифметике для детей, школьников и взрослых в самом сердце Узгена.
+            </p>
+
+            <div class="flex flex-col sm:flex-row gap-3.5 pt-2">
+              <a
+                href="#courses"
+                data-i18n="heroCtaPrimary"
+                class="inline-flex items-center justify-center gap-2 rounded-2xl bg-brand-600 px-6 py-4 text-sm sm:text-base font-semibold text-white shadow-lg shadow-brand-600/25 hover:bg-brand-700 focus:outline-none focus:ring-2 focus:ring-brand-500"
+              >
+                <span>Выбрать курс</span>
+                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                </svg>
+              </a>
+
+              <a
+                href="tel:0556667585"
+                class="inline-flex items-center justify-center gap-2.5 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-6 py-4 text-sm sm:text-base font-semibold text-[var(--text-primary)] hover:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500"
+              >
+                <svg class="h-5 w-5 text-accent-600 dark:text-accent-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z" />
+                </svg>
+                <span>0556 667 585</span>
+              </a>
+            </div>
+
+            <!-- Краткие показатели -->
+            <div class="grid grid-cols-3 gap-3 sm:gap-6 pt-4 border-t border-[var(--border-subtle)] max-w-xl">
+              <div>
+                <p class="text-xl sm:text-2xl font-extrabold text-[var(--text-primary)]">3</p>
+                <p data-i18n="statCourses" class="text-xs sm:text-sm text-[var(--text-muted)]">Ключевых направления</p>
+              </div>
+              <div>
+                <p class="text-xl sm:text-2xl font-extrabold text-[var(--text-primary)]">3</p>
+                <p data-i18n="statLanguages" class="text-xs sm:text-sm text-[var(--text-muted)]">Языка поддержки</p>
+              </div>
+              <div>
+                <p class="text-xl sm:text-2xl font-extrabold text-accent-600 dark:text-accent-400">Узген</p>
+                <p data-i18n="statLocation" class="text-xs sm:text-sm text-[var(--text-muted)]">Ул. Флишера Навои 2</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Визуальная карточка-превью направлений -->
+          <div class="lg:col-span-5">
+            <div class="surface-card rounded-3xl border p-6 sm:p-7 shadow-soft dark:shadow-soft-dark space-y-5">
+              <div class="flex items-center justify-between">
+                <span data-i18n="cardPreviewLabel" class="text-xs font-bold uppercase tracking-wider text-brand-600 dark:text-brand-400">
+                  Направления обучения
+                </span>
+                <span class="rounded-full bg-emerald-500/15 px-3 py-1 text-xs font-semibold text-emerald-600 dark:text-emerald-400" data-i18n="cardOpenEnrollment">
+                  Идёт набор
+                </span>
+              </div>
+
+              <div class="space-y-3.5">
+                <button
+                  type="button"
+                  onclick="selectCourseAndScroll('english')"
+                  class="w-full flex items-center justify-between rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-page)] p-4 text-left hover:border-brand-500 cursor-pointer group"
+                >
+                  <div class="flex items-center gap-3.5">
+                    <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-brand-600/12 text-brand-600 dark:text-brand-400 font-bold text-base">
+                      EN
+                    </span>
+                    <div>
+                      <p data-i18n="courseEnglishTitle" class="font-bold text-sm sm:text-base text-[var(--text-primary)] group-hover:text-brand-600 dark:group-hover:text-brand-400">
+                        Английский язык
+                      </p>
+                      <p data-i18n="courseEnglishShort" class="text-xs text-[var(--text-muted)]">
+                        Разговорная речь, грамматика и уверенность
+                      </p>
+                    </div>
+                  </div>
+                  <span class="text-brand-600 dark:text-brand-400 text-lg font-semibold">→</span>
+                </button>
+
+                <button
+                  type="button"
+                  onclick="selectCourseAndScroll('it')"
+                  class="w-full flex items-center justify-between rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-page)] p-4 text-left hover:border-brand-500 cursor-pointer group"
+                >
+                  <div class="flex items-center gap-3.5">
+                    <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-accent-500/15 text-accent-600 dark:text-accent-400 font-bold text-base">
+                      IT
+                    </span>
+                    <div>
+                      <p data-i18n="courseItTitle" class="font-bold text-sm sm:text-base text-[var(--text-primary)] group-hover:text-brand-600 dark:group-hover:text-brand-400">
+                        IT курс
+                      </p>
+                      <p data-i18n="courseItShort" class="text-xs text-[var(--text-muted)]">
+                        Основы программирования, логика и проекты
+                      </p>
+                    </div>
+                  </div>
+                  <span class="text-brand-600 dark:text-brand-400 text-lg font-semibold">→</span>
+                </button>
+
+                <button
+                  type="button"
+                  onclick="selectCourseAndScroll('mental')"
+                  class="w-full flex items-center justify-between rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-page)] p-4 text-left hover:border-brand-500 cursor-pointer group"
+                >
+                  <div class="flex items-center gap-3.5">
+                    <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-amber-500/15 text-amber-600 dark:text-amber-400 font-bold text-base">
+                      ∑
+                    </span>
+                    <div>
+                      <p data-i18n="courseMentalTitle" class="font-bold text-sm sm:text-base text-[var(--text-primary)] group-hover:text-brand-600 dark:group-hover:text-brand-400">
+                        Ментальная арифметика
+                      </p>
+                      <p data-i18n="courseMentalShort" class="text-xs text-[var(--text-muted)]">
+                        Быстрый счёт в уме, память и концентрация
+                      </p>
+                    </div>
+                  </div>
+                  <span class="text-brand-600 dark:text-brand-400 text-lg font-semibold">→</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Блок курсов -->
+    <section id="courses" class="py-16 sm:py-24">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl mx-auto text-center mb-12 sm:mb-16 space-y-3">
+          <span data-i18n="coursesKicker" class="inline-block text-xs sm:text-sm font-bold uppercase tracking-wider text-brand-600 dark:text-brand-400">
+            Образовательные программы
+          </span>
+          <h2 data-i18n="coursesHeading" class="text-2xl sm:text-4xl font-extrabold tracking-tight text-[var(--text-primary)]">
+            Выберите курс для записи
+          </h2>
+          <p data-i18n="coursesSubheading" class="text-sm sm:text-base text-[var(--text-secondary)]">
+            Нажмите «Записаться» на выбранном курсе — мы автоматически подставим его в форму заявки.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+          <!-- Карточка 1: Английский язык -->
+          <article class="surface-card flex flex-col justify-between rounded-3xl border p-6 sm:p-8 shadow-soft dark:shadow-soft-dark hover:-translate-y-1">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-6">
+                <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-600/12 text-brand-600 dark:text-brand-400">
+                  <!-- Иконка языка / глобуса -->
+                  <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="10" />
+                    <path d="M2 12h20" />
+                    <path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z" />
+                  </svg>
+                </div>
+                <span data-i18n="badgeLanguages" class="rounded-full surface-muted border px-3 py-1 text-xs font-semibold text-[var(--text-secondary)]">
+                  Коммуникация и практика
+                </span>
+              </div>
+
+              <h3 data-i18n="courseEnglishTitle" class="text-xl sm:text-2xl font-bold text-[var(--text-primary)] mb-3">
+                Английский язык
+              </h3>
+              <p data-i18n="courseEnglishDesc" class="text-sm sm:text-base text-[var(--text-secondary)] leading-relaxed mb-6">
+                Учим понимать английскую речь, свободно общаться в повседневных и учебных ситуациях, уверенно осваивать лексику и грамматику с нуля и выше.
+              </p>
+
+              <ul class="space-y-2.5 text-sm text-[var(--text-secondary)] mb-8">
+                <li class="flex items-center gap-2.5">
+                  <span class="h-2 w-2 rounded-full bg-brand-600 dark:bg-brand-400 shrink-0"></span>
+                  <span data-i18n="engPoint1">Разговорная практика на каждом занятии</span>
+                </li>
+                <li class="flex items-center gap-2.5">
+                  <span class="h-2 w-2 rounded-full bg-brand-600 dark:bg-brand-400 shrink-0"></span>
+                  <span data-i18n="engPoint2">Понятное объяснение правил без зубрёжки</span>
+                </li>
+                <li class="flex items-center gap-2.5">
+                  <span class="h-2 w-2 rounded-full bg-brand-600 dark:bg-brand-400 shrink-0"></span>
+                  <span data-i18n="engPoint3">Группы по уровню и возрасту</span>
+                </li>
+              </ul>
+            </div>
+
+            <button
+              type="button"
+              onclick="selectCourseAndScroll('english')"
+              data-i18n="enrollBtn"
+              class="w-full rounded-2xl bg-brand-600 px-5 py-3.5 text-sm sm:text-base font-semibold text-white shadow-md shadow-brand-600/20 hover:bg-brand-700 focus:outline-none focus:ring-2 focus:ring-brand-500 cursor-pointer"
+            >
+              Записаться
+            </button>
+          </article>
+
+          <!-- Карточка 2: IT курс -->
+          <article class="surface-card flex flex-col justify-between rounded-3xl border p-6 sm:p-8 shadow-soft dark:shadow-soft-dark hover:-translate-y-1">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-6">
+                <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-accent-500/15 text-accent-600 dark:text-accent-400">
+                  <!-- Иконка кода / терминала -->
+                  <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="16 18 22 12 16 6" />
+                    <polyline points="8 6 2 12 8 18" />
+                  </svg>
+                </div>
+                <span data-i18n="badgeTech" class="rounded-full surface-muted border px-3 py-1 text-xs font-semibold text-[var(--text-secondary)]">
+                  Технологии и код
+                </span>
+              </div>
+
+              <h3 data-i18n="courseItTitle" class="text-xl sm:text-2xl font-bold text-[var(--text-primary)] mb-3">
+                IT курс
+              </h3>
+              <p data-i18n="courseItDesc" class="text-sm sm:text-base text-[var(--text-secondary)] leading-relaxed mb-6">
+                Знакомим с миром информационных технологий, алгоритмическим мышлением, созданием веб-страниц и цифровых проектов под руководством наставников.
+              </p>
+
+              <ul class="space-y-2.5 text-sm text-[var(--text-secondary)] mb-8">
+                <li class="flex items-center gap-2.5">
+                  <span class="h-2 w-2 rounded-full bg-accent-500 shrink-0"></span>
+                  <span data-i18n="itPoint1">Практика за компьютером с первых уроков</span>
+                </li>
+                <li class="flex items-center gap-2.5">
+                  <span class="h-2 w-2 rounded-full bg-accent-500 shrink-0"></span>
+                  <span data-i18n="itPoint2">Развитие логики и инженерного мышления</span>
+                </li>
+                <li class="flex items-center gap-2.5">
+                  <span class="h-2 w-2 rounded-full bg-accent-500 shrink-0"></span>
+                  <span data-i18n="itPoint3">Собственные мини-проекты в портфолио</span>
+                </li>
+              </ul>
+            </div>
+
+            <button
+              type="button"
+              onclick="selectCourseAndScroll('it')"
+              data-i18n="enrollBtn"
+              class="w-full rounded-2xl bg-brand-600 px-5 py-3.5 text-sm sm:text-base font-semibold text-white shadow-md shadow-brand-600/20 hover:bg-brand-700 focus:outline-none focus:ring-2 focus:ring-brand-500 cursor-pointer"
+            >
+              Записаться
+            </button>
+          </article>
+
+          <!-- Карточка 3: Ментальная арифметика -->
+          <article class="surface-card flex flex-col justify-between rounded-3xl border p-6 sm:p-8 shadow-soft dark:shadow-soft-dark hover:-translate-y-1">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-6">
+                <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-amber-500/15 text-amber-600 dark:text-amber-400">
+                  <!-- Иконка мозга / счёта -->
+                  <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+                  </svg>
+                </div>
+                <span data-i18n="badgeMind" class="rounded-full surface-muted border px-3 py-1 text-xs font-semibold text-[var(--text-secondary)]">
+                  Память и внимание
+                </span>
+              </div>
+
+              <h3 data-i18n="courseMentalTitle" class="text-xl sm:text-2xl font-bold text-[var(--text-primary)] mb-3">
+                Ментальная арифметика
+              </h3>
+              <p data-i18n="courseMentalDesc" class="text-sm sm:text-base text-[var(--text-secondary)] leading-relaxed mb-6">
+                Тренируем скорость устного счёта, фотографическую память, концентрацию внимания и гармоничное развитие обоих полушарий мозга.
+              </p>
+
+              <ul class="space-y-2.5 text-sm text-[var(--text-secondary)] mb-8">
+                <li class="flex items-center gap-2.5">
+                  <span class="h-2 w-2 rounded-full bg-amber-500 shrink-0"></span>
+                  <span data-i18n="mentalPoint1">Быстрый и точный счёт в уме</span>
+                </li>
+                <li class="flex items-center gap-2.5">
+                  <span class="h-2 w-2 rounded-full bg-amber-500 shrink-0"></span>
+                  <span data-i18n="mentalPoint2">Улучшение памяти и концентрации</span>
+                </li>
+                <li class="flex items-center gap-2.5">
+                  <span class="h-2 w-2 rounded-full bg-amber-500 shrink-0"></span>
+                  <span data-i18n="mentalPoint3">Игровой формат и поддержка педагога</span>
+                </li>
+              </ul>
+            </div>
+
+            <button
+              type="button"
+              onclick="selectCourseAndScroll('mental')"
+              data-i18n="enrollBtn"
+              class="w-full rounded-2xl bg-brand-600 px-5 py-3.5 text-sm sm:text-base font-semibold text-white shadow-md shadow-brand-600/20 hover:bg-brand-700 focus:outline-none focus:ring-2 focus:ring-brand-500 cursor-pointer"
+            >
+              Записаться
+            </button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Блок преимуществ -->
+    <section id="why-us" class="border-y border-[var(--border-subtle)] bg-[var(--bg-surface-muted)]/60 py-14 sm:py-20">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="max-w-2xl mb-10 sm:mb-12 space-y-2">
+          <span data-i18n="whyKicker" class="text-xs sm:text-sm font-bold uppercase tracking-wider text-accent-600 dark:text-accent-400">
+            Почему BEU INOVATHION
+          </span>
+          <h2 data-i18n="whyHeading" class="text-2xl sm:text-3xl font-extrabold text-[var(--text-primary)]">
+            Комфортная среда для уверенного роста
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div class="surface-card rounded-2xl border p-6 shadow-soft dark:shadow-soft-dark">
+            <p data-i18n="why1Title" class="font-bold text-base text-[var(--text-primary)] mb-2">Удобное расположение</p>
+            <p data-i18n="why1Desc" class="text-sm text-[var(--text-secondary)]">Центр города Узген, ул. Флишера Навои 2 — легко добраться.</p>
+          </div>
+          <div class="surface-card rounded-2xl border p-6 shadow-soft dark:shadow-soft-dark">
+            <p data-i18n="why2Title" class="font-bold text-base text-[var(--text-primary)] mb-2">Живое наставничество</p>
+            <p data-i18n="why2Desc" class="text-sm text-[var(--text-secondary)]">Внимательные преподаватели помогают каждому ученику на практике.</p>
+          </div>
+          <div class="surface-card rounded-2xl border p-6 shadow-soft dark:shadow-soft-dark">
+            <p data-i18n="why3Title" class="font-bold text-base text-[var(--text-primary)] mb-2">Три языка на сайте</p>
+            <p data-i18n="why3Desc" class="text-sm text-[var(--text-secondary)]">Информация доступна на русском, кыргызском и узбекском языках.</p>
+          </div>
+          <div class="surface-card rounded-2xl border p-6 shadow-soft dark:shadow-soft-dark">
+            <p data-i18n="why4Title" class="font-bold text-base text-[var(--text-primary)] mb-2">Быстрая запись</p>
+            <p data-i18n="why4Desc" class="text-sm text-[var(--text-secondary)]">Оставьте заявку за минуту и получите консультацию по телефону.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Блок формы записи и контактов -->
+    <section id="enroll" class="py-16 sm:py-24">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+
+          <!-- Интерактивная форма записи на курс -->
+          <div class="lg:col-span-7">
+            <div id="enrollmentCard" class="surface-card rounded-3xl border p-6 sm:p-10 shadow-soft dark:shadow-soft-dark">
+              <div class="mb-7 space-y-2">
+                <span data-i18n="formKicker" class="inline-block text-xs sm:text-sm font-bold uppercase tracking-wider text-brand-600 dark:text-brand-400">
+                  Онлайн-заявка
+                </span>
+                <h2 data-i18n="formHeading" class="text-2xl sm:text-3xl font-extrabold text-[var(--text-primary)]">
+                  Запись на курс в BEU INOVATHION
+                </h2>
+                <p data-i18n="formSubheading" class="text-sm sm:text-base text-[var(--text-secondary)]">
+                  Заполните поля ниже — администратор свяжется с вами для уточнения расписания и старта занятий.
+                </p>
+              </div>
+
+              <form id="enrollmentForm" onsubmit="handleEnrollmentSubmit(event)" class="space-y-5" novalidate>
+                <!-- Имя -->
+                <div>
+                  <label for="studentName" data-i18n="labelName" class="block text-sm font-semibold text-[var(--text-primary)] mb-2">
+                    Ваше имя
+                  </label>
+                  <input
+                    id="studentName"
+                    name="studentName"
+                    type="text"
+                    required
+                    data-i18n-placeholder="placeholderName"
+                    placeholder="Например, Азиза или Тимур"
+                    class="w-full rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-page)] px-4 py-3.5 text-sm sm:text-base text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/30"
+                  />
+                  <p id="nameError" class="hidden mt-1.5 text-xs font-medium text-rose-600 dark:text-rose-400"></p>
+                </div>
+
+                <!-- Телефон -->
+                <div>
+                  <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                    <label for="studentPhone" data-i18n="labelPhone" class="block text-sm font-semibold text-[var(--text-primary)]">
+                      Номер телефона
+                    </label>
+                    <span data-i18n="phoneHint" class="text-xs font-medium text-[var(--text-muted)]">
+                      Формат: 0556 667 585
+                    </span>
+                  </div>
+                  <input
+                    id="studentPhone"
+                    name="studentPhone"
+                    type="tel"
+                    required
+                    data-i18n-placeholder="placeholderPhone"
+                    placeholder="0556 667 585"
+                    class="w-full rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-page)] px-4 py-3.5 text-sm sm:text-base text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/30"
+                  />
+                  <p id="phoneError" class="hidden mt-1.5 text-xs font-medium text-rose-600 dark:text-rose-400"></p>
+                </div>
+
+                <!-- Выбор курса -->
+                <div>
+                  <label for="courseSelect" data-i18n="labelCourse" class="block text-sm font-semibold text-[var(--text-primary)] mb-2">
+                    Выберите курс
+                  </label>
+                  <select
+                    id="courseSelect"
+                    name="courseSelect"
+                    onchange="updateSelectedCourseBadge(this.value)"
+                    class="w-full rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-page)] px-4 py-3.5 text-sm sm:text-base font-medium text-[var(--text-primary)] focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/30 cursor-pointer"
+                  >
+                    <option value="english" data-i18n="courseEnglishTitle">Английский язык</option>
+                    <option value="it" data-i18n="courseItTitle">IT курс</option>
+                    <option value="mental" data-i18n="courseMentalTitle">Ментальная арифметика</option>
+                  </select>
+                </div>
+
+                <!-- Кнопка отправки -->
+                <button
+                  type="submit"
+                  data-i18n="submitBtn"
+                  class="w-full rounded-2xl bg-gradient-to-r from-brand-600 to-accent-600 px-6 py-4 text-sm sm:text-base font-bold text-white shadow-lg shadow-brand-600/25 hover:opacity-95 focus:outline-none focus:ring-2 focus:ring-brand-500 cursor-pointer"
+                >
+                  Отправить заявку
+                </button>
+              </form>
+
+              <!-- Блок красивого подтверждения отправки заявки -->
+              <div
+                id="successBanner"
+                role="status"
+                aria-live="polite"
+                class="hidden mt-6 rounded-2xl border border-emerald-500/30 bg-emerald-500/10 p-5 sm:p-6"
+              >
+                <div class="flex items-start gap-3.5">
+                  <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-emerald-500 text-white">
+                    <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                    </svg>
+                  </div>
+                  <div class="space-y-1 flex-1">
+                    <h3 data-i18n="successTitle" class="text-base font-bold text-emerald-700 dark:text-emerald-300">
+                      Заявка успешно отправлена!
+                    </h3>
+                    <p id="successDetails" class="text-sm text-[var(--text-secondary)]"></p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Блок контактов -->
+          <aside id="contacts" class="lg:col-span-5 space-y-6">
+            <div class="surface-card rounded-3xl border p-6 sm:p-8 shadow-soft dark:shadow-soft-dark space-y-6">
+              <div>
+                <span data-i18n="contactsKicker" class="inline-block text-xs sm:text-sm font-bold uppercase tracking-wider text-accent-600 dark:text-accent-400">
+                  Контакты
+                </span>
+                <h2 data-i18n="contactsHeading" class="mt-1 text-2xl font-extrabold text-[var(--text-primary)]">
+                  Ждём вас в BEU INOVATHION
+                </h2>
+              </div>
+
+              <!-- Город и адрес -->
+              <div class="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-page)] p-4 sm:p-5 space-y-3">
+                <div class="flex items-start gap-3.5">
+                  <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-600/12 text-brand-600 dark:text-brand-400">
+                    <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                    </svg>
+                  </div>
+                  <div>
+                    <p data-i18n="cityLabel" class="text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)]">
+                      Город
+                    </p>
+                    <p data-i18n="cityValue" class="text-base font-bold text-[var(--text-primary)]">
+                      г. Узген
+                    </p>
+                    <p data-i18n="addressLabel" class="mt-2 text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)]">
+                      Адрес
+                    </p>
+                    <p data-i18n="addressValue" class="text-sm sm:text-base font-semibold text-[var(--text-primary)]">
+                      ул. Флишера Навои 2
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Телефон с быстрым звонком и копированием -->
+              <div class="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-page)] p-4 sm:p-5 space-y-4">
+                <div class="flex items-center justify-between gap-2">
+                  <div>
+                    <p data-i18n="phoneLabel" class="text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)]">
+                      Телефон
+                    </p>
+                    <a
+                      href="tel:0556667585"
+                      class="mt-0.5 block text-xl sm:text-2xl font-extrabold tracking-tight text-[var(--text-primary)] hover:text-brand-600 dark:hover:text-brand-400"
+                    >
+                      0556 667 585
+                    </a>
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <!-- Кнопка быстрого звонка -->
+                  <a
+                    href="tel:0556667585"
+                    class="inline-flex items-center justify-center gap-2 rounded-xl bg-accent-600 px-4 py-3 text-sm font-semibold text-white shadow-sm hover:bg-accent-500 focus:outline-none focus:ring-2 focus:ring-accent-500"
+                  >
+                    <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z" />
+                    </svg>
+                    <span data-i18n="callBtn">Позвонить</span>
+                  </a>
+
+                  <!-- Кнопка копирования номера -->
+                  <button
+                    type="button"
+                    onclick="copyPhoneNumber()"
+                    class="inline-flex items-center justify-center gap-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 py-3 text-sm font-semibold text-[var(--text-primary)] hover:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500 cursor-pointer"
+                  >
+                    <svg class="h-4 w-4 text-brand-600 dark:text-brand-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+                      <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1" />
+                    </svg>
+                    <span id="copyBtnText" data-i18n="copyBtn">Скопировать</span>
+                  </button>
+                </div>
+
+                <!-- Уведомление о копировании -->
+                <p id="copyFeedback" class="hidden text-xs font-semibold text-emerald-600 dark:text-emerald-400"></p>
+              </div>
+            </div>
+          </aside>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Подвал сайта -->
+  <footer class="border-t border-[var(--border-subtle)] bg-[var(--bg-surface)] py-8">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-[var(--text-muted)]">
+      <div class="flex items-center gap-2.5 font-semibold text-[var(--text-primary)]">
+        <span>BEU INOVATHION</span>
+        <span>•</span>
+        <span data-i18n="footerCityAddress">г. Узген, ул. Флишера Навои 2</span>
+      </div>
+      <div>
+        <a href="tel:0556667585" class="hover:text-brand-600 dark:hover:text-brand-400 font-medium">
+          0556 667 585
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Логика мультиязычности, темы, выбора курсов и валидации формы -->
+  <script>
+    // Словарь переводов: Русский (ru), Кыргызский (ky), Узбекский (uz)
+    const translations = {
+      ru: {
+        brandSubtitle: 'Учебный центр • г. Узген',
+        navCourses: 'Курсы',
+        navWhyUs: 'Преимущества',
+        navEnroll: 'Записаться',
+        navContacts: 'Контакты',
+
+        heroBadge: 'Современное образование в г. Узген',
+        heroTitle: 'Развивай навыки будущего вместе с BEU INOVATHION',
+        heroSubtitle: 'Практические курсы по английскому языку, IT и ментальной арифметике для детей, школьников и взрослых в самом сердце Узгена.',
+        heroCtaPrimary: 'Выбрать курс',
+        statCourses: 'Ключевых направления',
+        statLanguages: 'Языка поддержки',
+        statLocation: 'Ул. Флишера Навои 2',
+
+        cardPreviewLabel: 'Направления обучения',
+        cardOpenEnrollment: 'Идёт набор',
+        courseEnglishTitle: 'Английский язык',
+        courseEnglishShort: 'Разговорная речь, грамматика и уверенность',
+        courseItTitle: 'IT курс',
+        courseItShort: 'Основы программирования, логика и проекты',
+        courseMentalTitle: 'Ментальная арифметика',
+        courseMentalShort: 'Быстрый счёт в уме, память и концентрация',
+
+        coursesKicker: 'Образовательные программы',
+        coursesHeading: 'Выберите курс для записи',
+        coursesSubheading: 'Нажмите «Записаться» на выбранном курсе — мы автоматически подставим его в форму заявки.',
+        badgeLanguages: 'Коммуникация и практика',
+        badgeTech: 'Технологии и код',
+        badgeMind: 'Память и внимание',
+
+        courseEnglishDesc: 'Учим понимать английскую речь, свободно общаться в повседневных и учебных ситуациях, уверенно осваивать лексику и грамматику с нуля и выше.',
+        engPoint1: 'Разговорная практика на каждом занятии',
+        engPoint2: 'Понятное объяснение правил без зубрёжки',
+        engPoint3: 'Группы по уровню и возрасту',
+
+        courseItDesc: 'Знакомим с миром информационных технологий, алгоритмическим мышлением, созданием веб-страниц и цифровых проектов под руководством наставников.',
+        itPoint1: 'Практика за компьютером с первых уроков',
+        itPoint2: 'Развитие логики и инженерного мышления',
+        itPoint3: 'Собственные мини-проекты в портфолио',
+
+        courseMentalDesc: 'Тренируем скорость устного счёта, фотографическую память, концентрацию внимания и гармоничное развитие обоих полушарий мозга.',
+        mentalPoint1: 'Быстрый и точный счёт в уме',
+        mentalPoint2: 'Улучшение памяти и концентрации',
+        mentalPoint3: 'Игровой формат и поддержка педагога',
+
+        enrollBtn: 'Записаться',
+
+        whyKicker: 'Почему BEU INOVATHION',
+        whyHeading: 'Комфортная среда для уверенного роста',
+        why1Title: 'Удобное расположение',
+        why1Desc: 'Город Узген, ул. Флишера Навои 2 — легко добраться пешком и на транспорте.',
+        why2Title: 'Живое наставничество',
+        why2Desc: 'Внимательные преподаватели помогают каждому ученику на практике.',
+        why3Title: 'Три языка на сайте',
+        why3Desc: 'Информация доступна на русском, кыргызском и узбекском языках.',
+        why4Title: 'Быстрая запись',
+        why4Desc: 'Оставьте заявку за минуту и получите консультацию по телефону.',
+
+        formKicker: 'Онлайн-заявка',
+        formHeading: 'Запись на курс в BEU INOVATHION',
+        formSubheading: 'Заполните поля ниже — администратор свяжется с вами для уточнения расписания и старта занятий.',
+        labelName: 'Ваше имя',
+        placeholderName: 'Например, Азиза или Тимур',
+        labelPhone: 'Номер телефона',
+        phoneHint: 'Формат: 0556 667 585',
+        placeholderPhone: '0556 667 585',
+        labelCourse: 'Выберите курс',
+        submitBtn: 'Отправить заявку',
+
+        errNameRequired: 'Пожалуйста, введите ваше имя.',
+        errPhoneRequired: 'Пожалуйста, введите номер телефона.',
+        errPhoneInvalid: 'Введите корректный номер телефона (например, 0556 667 585).',
+
+        successTitle: 'Заявка успешно отправлена!',
+        successMessage: (name, course, phone) =>
+          `${name}, ваша заявка на курс «${course}» принята. Мы свяжемся с вами по номеру ${phone}.`,
+
+        contactsKicker: 'Контакты',
+        contactsHeading: 'Ждём вас в BEU INOVATHION',
+        cityLabel: 'Город',
+        cityValue: 'г. Узген',
+        addressLabel: 'Адрес',
+        addressValue: 'ул. Флишера Навои 2',
+        phoneLabel: 'Телефон',
+        callBtn: 'Позвонить',
+        copyBtn: 'Скопировать',
+        copiedText: 'Номер 0556 667 585 скопирован в буфер обмена.',
+        footerCityAddress: 'г. Узген, ул. Флишера Навои 2',
+      },
+
+      ky: {
+        brandSubtitle: 'Окуу борбору • Өзгөн ш.',
+        navCourses: 'Курстар',
+        navWhyUs: 'Артыкчылыктар',
+        navEnroll: 'Жазылуу',
+        navContacts: 'Байланыш',
+
+        heroBadge: 'Өзгөн шаарындагы заманбап билим берүү',
+        heroTitle: 'BEU INOVATHION менен келечек көндүмдөрүн өнүктүрүңүз',
+        heroSubtitle: 'Өзгөн шаарынын чок ортосунда балдар, окуучулар жана чоңдор үчүн англис тили, IT жана менталдык арифметика курстары.',
+        heroCtaPrimary: 'Курс тандоо',
+        statCourses: 'Негизги багыт',
+        statLanguages: 'Колдоо тили',
+        statLocation: 'Флишер Навои көч., 2',
+
+        cardPreviewLabel: 'Окутуу багыттары',
+        cardOpenEnrollment: 'Кабыл алуу жүрүүдө',
+        courseEnglishTitle: 'Англис тили',
+        courseEnglishShort: 'Сүйлөө речи, грамматика жана ишеним',
+        courseItTitle: 'IT курс',
+        courseItShort: 'Программалоо негиздери, логика жана долбоорлор',
+        courseMentalTitle: 'Менталдык арифметика',
+        courseMentalShort: 'Ойдо тез эсептөө, эс тутум жана көңүл буруу',
+
+        coursesKicker: 'Билим берүү программалары',
+        coursesHeading: 'Жазылуу үчүн курс тандаңыз',
+        coursesSubheading: 'Тандалган курстагы «Жазылуу» баскычын басыңыз — ал арыз формасына автоматтык түрдө коюлат.',
+        badgeLanguages: 'Байланыш жана практика',
+        badgeTech: 'Технологиялар жана код',
+        badgeMind: 'Эс тутум жана дилгирлик',
+
+        courseEnglishDesc: 'Англисче сөздү түшүнүүгө, күнүмдүк жана окуу кырдаалдарында эркин баарлашууга, сөз байлыгын жана грамматиканы нөлдөн баштап өздөштүрүүгө үйрөтөбүз.',
+        engPoint1: 'Ар сабакта сүйлөө практикасы',
+        engPoint2: 'Эрежелерди жаттабай, жөнөкөй түшүндүрүү',
+        engPoint3: 'Деңгээлине жана жашына жараша топтор',
+
+        courseItDesc: 'Маалымат технологиялары дүйнөсү, алгоритмдик ой жүгүртүү, веб-баракчаларды жана санариптик долбоорлорду насаатчылар менен түзүү.',
+        itPoint1: 'Биринчи сабактан тартып компьютерде практика',
+        itPoint2: 'Логиканы жана инженердик ой жүгүртүүнү өнүктүрүү',
+        itPoint3: 'Портфолио үчүн жеке мини-долбоорлор',
+
+        courseMentalDesc: 'Ойдо тез эсептөө ылдамдыгын, сүрөт эс тутумун, көңүл топтоону жана мээнин эки жарым шарынын шайкеш өнүгүүсүн машыктырабыз.',
+        mentalPoint1: 'Ойдо так жана тез эсептөө',
+        mentalPoint2: 'Эс тутумду жана көңүл бурууну жакшыртуу',
+        mentalPoint3: 'Оюн форматы жана мугалимдин колдоосу',
+
+        enrollBtn: 'Жазылуу',
+
+        whyKicker: 'Эмне үчүн BEU INOVATHION',
+        whyHeading: 'Ишенимдүү өсүү үчүн ыңгайлуу чөйрө',
+        why1Title: 'Ыңгайлуу жайгашуу',
+        why1Desc: 'Өзгөн шаары, Флишер Навои көч., 2 — барууга өтө ыңгайлуу.',
+        why2Title: 'Жандуу насаатчылык',
+        why2Desc: 'Көңүл бурган мугалимдер ар бир окуучуга практикада жардам берет.',
+        why3Title: 'Сайтта үч тил',
+        why3Desc: 'Маалымат орус, кыргыз жана өзбек тилдеринде жеткиликтүү.',
+        why4Title: 'Тез жазылуу',
+        why4Desc: 'Бир мүнөттө арыз калтырып, телефон аркылуу кеңеш алыңыз.',
+
+        formKicker: 'Онлайн арыз',
+        formHeading: 'BEU INOVATHION курсуна жазылуу',
+        formSubheading: 'Төмөнкү талааларды толтуруңуз — администратор сабактардын башталышын тактоо үчүн сиз менен байланышат.',
+        labelName: 'Сиздин атыңыз',
+        placeholderName: 'Мисалы, Азиза же Тимур',
+        labelPhone: 'Телефон номери',
+        phoneHint: 'Формат: 0556 667 585',
+        placeholderPhone: '0556 667 585',
+        labelCourse: 'Курсту тандаңыз',
+        submitBtn: 'Арыз жөнөтүү',
+
+        errNameRequired: 'Сураныч, атыңызды жазыңыз.',
+        errPhoneRequired: 'Сураныч, телефон номериңизди жазыңыз.',
+        errPhoneInvalid: 'Туура телефон номерин жазыңыз (мисалы, 0556 667 585).',
+
+        successTitle: 'Арыз ийгиликтүү жөнөтүлдү!',
+        successMessage: (name, course, phone) =>
+          `${name}, «${course}» курсуна арызыңыз кабыл алынды. Биз сиз менен ${phone} номери аркылуу байланышабыз.`,
+
+        contactsKicker: 'Байланыш',
+        contactsHeading: 'BEU INOVATHION сизди күтөт',
+        cityLabel: 'Шаар',
+        cityValue: 'Өзгөн ш.',
+        addressLabel: 'Дарек',
+        addressValue: 'Флишер Навои көч., 2',
+        phoneLabel: 'Телефон',
+        callBtn: 'Чалуу',
+        copyBtn: 'Көчүрүү',
+        copiedText: '0556 667 585 номери алмашуу буферине көчүрүлдү.',
+        footerCityAddress: 'Өзгөн ш., Флишер Навои көч., 2',
+      },
+
+      uz: {
+        brandSubtitle: 'O‘quv markazi • O‘zgan sh.',
+        navCourses: 'Kurslar',
+        navWhyUs: 'Afzalliklar',
+        navEnroll: 'Yozilish',
+        navContacts: 'Aloqa',
+
+        heroBadge: 'O‘zgan shahrida zamonaviy ta’lim',
+        heroTitle: 'BEU INOVATHION bilan kelajak ko‘nikmalarini rivojlantiring',
+        heroSubtitle: 'O‘zgan markazida bolalar, maktab o‘quvchilari va kattalar uchun ingliz tili, IT va mental arifmetika kurslari.',
+        heroCtaPrimary: 'Kurs tanlash',
+        statCourses: 'Asosiy yo‘nalish',
+        statLanguages: 'Til qo‘llab-quvvatlovi',
+        statLocation: 'Flisher Navoiy ko‘ch., 2',
+
+        cardPreviewLabel: 'O‘quv yo‘nalishlari',
+        cardOpenEnrollment: 'Qabul davom etmoqda',
+        courseEnglishTitle: 'Ingliz tili',
+        courseEnglishShort: 'So‘zlashuv nutqi, grammatika va ishonch',
+        courseItTitle: 'IT kurs',
+        courseItShort: 'Dasturlash asoslari, mantiq va loyihalar',
+        courseMentalTitle: 'Mental arifmetika',
+        courseMentalShort: 'Aqlan tez hisoblash, xotira va diqqat',
+
+        coursesKicker: 'Ta’lim dasturlari',
+        coursesHeading: 'Yozilish uchun kursni tanlang',
+        coursesSubheading: 'Kerakli kursdagi «Yozilish» tugmasini bosing — u ariza formasida avtomatik tanlanadi.',
+        badgeLanguages: 'Muloqot va amaliyot',
+        badgeTech: 'Texnologiyalar va kod',
+        badgeMind: 'Xotira va diqqat',
+
+        courseEnglishDesc: 'Inglizcha nutqni tushunish, kundalik va o‘quv vaziyatlarida erkin gaplashish, so‘z boyligi va grammatikani noldan o‘rganish.',
+        engPoint1: 'Har darsda jonli so‘zlashuv amaliyoti',
+        engPoint2: 'Qoidalarni yodlamasdan tushunarli o‘rganish',
+        engPoint3: 'Daraja va yoshga mos guruhlar',
+
+        courseItDesc: 'Axborot texnologiyalari dunyosi, algoritmik fikrlash, veb-sahifalar va raqamli loyihalarni ustozlar bilan yaratish.',
+        itPoint1: 'Ilk darslardanoq kompyuterda amaliyot',
+        itPoint2: 'Mantiq va muhandislik fikrlashini rivojlantirish',
+        itPoint3: 'Portfolio uchun shaxsiy mini-loyihalar',
+
+        courseMentalDesc: 'Aqlan tez hisoblash tezligi, ko‘rish xotirasi, diqqatni jamlash va miyaning ikki yarim sharini uyg‘un rivojlantirish.',
+        mentalPoint1: 'Aqlan tez va aniq hisoblash',
+        mentalPoint2: 'Xotira va diqqatni mustahkamlash',
+        mentalPoint3: 'O‘yin shakli va ustoz ko‘magi',
+
+        enrollBtn: 'Yozilish',
+
+        whyKicker: 'Nima uchun BEU INOVATHION',
+        whyHeading: 'Ishonchli o‘sish uchun qulay muhit',
+        why1Title: 'Qulay joylashuv',
+        why1Desc: 'O‘zgan shahri, Flisher Navoiy ko‘ch., 2 — yetib borish juda oson.',
+        why2Title: 'Jonli ustozlik',
+        why2Desc: 'E’tiborli o‘qituvchilar har bir o‘quvchiga amaliyotda yordam beradi.',
+        why3Title: 'Saytda uchta til',
+        why3Desc: 'Ma’lumotlar rus, qirg‘iz va o‘zbek tillarida mavjud.',
+        why4Title: 'Tezkor yozilish',
+        why4Desc: 'Bir daqiqada ariza qoldiring va telefon orqali maslahat oling.',
+
+        formKicker: 'Onlayn ariza',
+        formHeading: 'BEU INOVATHION kursiga yozilish',
+        formSubheading: 'Quyidagi maydonlarni to‘ldiring — administrator darslar boshlanishini aniqlashtirish uchun siz bilan bog‘lanadi.',
+        labelName: 'Ismingiz',
+        placeholderName: 'Masalan, Aziza yoki Timur',
+        labelPhone: 'Telefon raqami',
+        phoneHint: 'Format: 0556 667 585',
+        placeholderPhone: '0556 667 585',
+        labelCourse: 'Kursni tanlang',
+        submitBtn: 'Ariza yuborish',
+
+        errNameRequired: 'Iltimos, ismingizni kiriting.',
+        errPhoneRequired: 'Iltimos, telefon raqamingizni kiriting.',
+        errPhoneInvalid: 'To‘g‘ri telefon raqamini kiriting (masalan, 0556 667 585).',
+
+        successTitle: 'Arizangiz muvaffaqiyatli yuborildi!',
+        successMessage: (name, course, phone) =>
+          `${name}, «${course}» kursiga arizangiz qabul qilindi. Biz siz bilan ${phone} raqami orqali bog‘lanamiz.`,
+
+        contactsKicker: 'Aloqa',
+        contactsHeading: 'BEU INOVATHION sizni kutadi',
+        cityLabel: 'Shahar',
+        cityValue: 'O‘zgan sh.',
+        addressLabel: 'Manzil',
+        addressValue: 'Flisher Navoiy ko‘ch., 2',
+        phoneLabel: 'Telefon',
+        callBtn: 'Qo‘ng‘iroq qilish',
+        copyBtn: 'Nusxalash',
+        copiedText: '0556 667 585 raqami nusxalandi.',
+        footerCityAddress: 'O‘zgan sh., Flisher Navoiy ko‘ch., 2',
+      },
+    };
+
+    let currentLang = 'ru';
+    let lastSubmittedData = null;
+
+    // Применение выбранного языка ко всем элементам страницы
+    function setLanguage(lang) {
+      if (!translations[lang]) return;
+      currentLang = lang;
+      document.documentElement.lang = lang;
+
+      try {
+        localStorage.setItem('beu_lang', lang);
+      } catch (e) {
+        // Игнорируем ошибку доступа к localStorage при ограничениях среды
+      }
+
+      const dict = translations[lang];
+
+      // Обновляем текстовое содержимое всех элементов с data-i18n
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key] && typeof dict[key] === 'string') {
+          el.textContent = dict[key];
+        }
+      });
+
+      // Обновляем placeholder у полей ввода
+      document.querySelectorAll('[data-i18n-placeholder]').forEach((el) => {
+        const key = el.getAttribute('data-i18n-placeholder');
+        if (dict[key]) {
+          el.setAttribute('placeholder', dict[key]);
+        }
+      });
+
+      // Подсвечиваем активную кнопку языка
+      document.querySelectorAll('.lang-btn').forEach((btn) => {
+        const btnLang = btn.getAttribute('data-lang-btn');
+        if (btnLang === lang) {
+          btn.className =
+            'lang-btn rounded-lg px-2.5 py-1.5 text-xs font-bold tracking-wide bg-brand-600 text-white shadow-xs cursor-pointer';
+        } else {
+          btn.className =
+            'lang-btn rounded-lg px-2.5 py-1.5 text-xs font-bold tracking-wide text-[var(--text-secondary)] hover:text-[var(--text-primary)] cursor-pointer';
+        }
+      });
+
+      // Если баннер подтверждения заявки уже показан — обновляем его текст на выбранном языке
+      if (lastSubmittedData) {
+        const courseTitle = dict[getCourseTitleKey(lastSubmittedData.courseKey)] || lastSubmittedData.courseKey;
+        const successDetailsEl = document.getElementById('successDetails');
+        if (successDetailsEl) {
+          successDetailsEl.textContent = dict.successMessage(
+            lastSubmittedData.name,
+            courseTitle,
+            lastSubmittedData.phone
+          );
+        }
+      }
+    }
+
+    // Ключ заголовка курса в словаре
+    function getCourseTitleKey(courseKey) {
+      if (courseKey === 'english') return 'courseEnglishTitle';
+      if (courseKey === 'it') return 'courseItTitle';
+      return 'courseMentalTitle';
+    }
+
+    // Применение темы (светлая / тёмная)
+    function applyTheme(isDark) {
+      const htmlEl = document.documentElement;
+      const sunIcon = document.getElementById('sunIcon');
+      const moonIcon = document.getElementById('moonIcon');
+
+      if (isDark) {
+        htmlEl.classList.add('dark');
+        sunIcon?.classList.remove('hidden');
+        moonIcon?.classList.add('hidden');
+      } else {
+        htmlEl.classList.remove('dark');
+        sunIcon?.classList.add('hidden');
+        moonIcon?.classList.remove('hidden');
+      }
+
+      try {
+        localStorage.setItem('beu_theme', isDark ? 'dark' : 'light');
+      } catch (e) {
+        // Игнорируем ошибку доступа к localStorage
+      }
+    }
+
+    // Переключение дневного / ночного режима
+    function toggleTheme() {
+      const isCurrentlyDark = document.documentElement.classList.contains('dark');
+      applyTheme(!isCurrentlyDark);
+    }
+
+    // Выбор курса в форме и плавная прокрутка к форме записи
+    function selectCourseAndScroll(courseValue) {
+      const selectEl = document.getElementById('courseSelect');
+      const formCard = document.getElementById('enrollmentCard');
+      const nameInput = document.getElementById('studentName');
+
+      if (selectEl) {
+        selectEl.value = courseValue;
+      }
+
+      if (formCard) {
+        formCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        formCard.classList.remove('form-highlight');
+        void formCard.offsetWidth; // Перезапуск CSS-анимации
+        formCard.classList.add('form-highlight');
+      }
+
+      setTimeout(() => {
+        nameInput?.focus({ preventScroll: true });
+      }, 450);
+    }
+
+    // Обработка отправки формы записи на курс
+    function handleEnrollmentSubmit(event) {
+      event.preventDefault();
+
+      const dict = translations[currentLang];
+      const nameInput = document.getElementById('studentName');
+      const phoneInput = document.getElementById('studentPhone');
+      const courseSelect = document.getElementById('courseSelect');
+      const nameError = document.getElementById('nameError');
+      const phoneError = document.getElementById('phoneError');
+      const successBanner = document.getElementById('successBanner');
+      const successDetails = document.getElementById('successDetails');
+
+      const nameVal = (nameInput?.value || '').trim();
+      const phoneVal = (phoneInput?.value || '').trim();
+      const courseKey = courseSelect?.value || 'english';
+
+      let isValid = true;
+
+      // Сброс ошибок
+      nameError.classList.add('hidden');
+      phoneError.classList.add('hidden');
+
+      if (!nameVal) {
+        nameError.textContent = dict.errNameRequired;
+        nameError.classList.remove('hidden');
+        isValid = false;
+      }
+
+      // Проверка номера телефона (допускаем цифры, пробелы, дефисы, скобки, плюс, минимум 7 цифр)
+      const digitsOnly = phoneVal.replace(/\D/g, '');
+      const validPhonePattern = /^[+()\d\s-]{7,20}$/;
+
+      if (!phoneVal) {
+        phoneError.textContent = dict.errPhoneRequired;
+        phoneError.classList.remove('hidden');
+        isValid = false;
+      } else if (!validPhonePattern.test(phoneVal) || digitsOnly.length < 7) {
+        phoneError.textContent = dict.errPhoneInvalid;
+        phoneError.classList.remove('hidden');
+        isValid = false;
+      }
+
+      if (!isValid) {
+        return;
+      }
+
+      const courseTitle = dict[getCourseTitleKey(courseKey)] || courseKey;
+      lastSubmittedData = {
+        name: nameVal,
+        phone: phoneVal,
+        courseKey: courseKey,
+      };
+
+      successDetails.textContent = dict.successMessage(nameVal, courseTitle, phoneVal);
+      successBanner.classList.remove('hidden');
+      successBanner.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    // Копирование номера телефона в буфер обмена с fallback для iframe
+    function copyPhoneNumber() {
+      const phoneNumber = '0556 667 585';
+      const dict = translations[currentLang];
+      const feedbackEl = document.getElementById('copyFeedback');
+
+      const showCopied = () => {
+        if (!feedbackEl) return;
+        feedbackEl.textContent = dict.copiedText;
+        feedbackEl.classList.remove('hidden');
+      };
+
+      try {
+        const tempInput = document.createElement('input');
+        tempInput.value = phoneNumber;
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        document.execCommand('copy');
+        document.body.removeChild(tempInput);
+        showCopied();
+      } catch (err) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(phoneNumber).then(showCopied).catch(showCopied);
+        } else {
+          showCopied();
+        }
+      }
+    }
+
+    // Инициализация сохранённых настроек языка и темы при загрузке страницы
+    (function initApp() {
+      let savedTheme = null;
+      let savedLang = null;
+
+      try {
+        savedTheme = localStorage.getItem('beu_theme');
+        savedLang = localStorage.getItem('beu_lang');
+      } catch (e) {
+        // Игнорируем ошибку доступа к localStorage
+      }
+
+      if (savedTheme === 'dark') {
+        applyTheme(true);
+      } else if (savedTheme === 'light') {
+        applyTheme(false);
+      } else {
+        const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        applyTheme(prefersDark);
+      }
+
+      setLanguage(savedLang && translations[savedLang] ? savedLang : 'ru');
+    })();
+  </script>
+</body>
+</html>
